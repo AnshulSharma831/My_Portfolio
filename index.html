@@ -1,173 +1,619 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Portfolio Website</title>
+    <title>Anshul Sharma | Software Engineer Apprentice at Autodesk</title>
+    <meta name="description" content="Anshul Sharma is a Software Engineer Apprentice at Autodesk and a full-stack and generative AI developer from Kanpur, India. Explore projects like VisionMatch and VectorMind, experience, and how to get in touch.">
+    <meta name="author" content="Anshul Sharma">
+    <meta name="theme-color" content="#07070b">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Anshul Sharma | Software Engineer Apprentice at Autodesk">
+    <meta property="og:description" content="Software Engineer Apprentice at Autodesk, and a full-stack and generative AI developer. See VisionMatch, VectorMind, and more.">
+    <meta name="twitter:card" content="summary">
+    <!-- TODO: once the site is live, add these two lines with your real URL:
+         <meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/">
+         <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/images/hero-portrait.jpg"> -->
+
+    <!-- Favicon (inline SVG, no extra file) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4d8d'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307070b'/%3E%3Cpath d='M32 12 14 52h9l3.4-8.6h11.2L41 52h9L32 12Zm-3.2 24L32 27.4 35.2 36h-6.4Z' fill='url(%23g)'/%3E%3C/svg%3E">
+
+    <!-- Set theme before first paint (dark by default) and flag that JS is running -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var saved = localStorage.getItem("theme");
+                if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+            } catch (e) {}
+            root.classList.add("js");
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/49f857dd6b.js" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Anshul Sharma",
+        "jobTitle": "Software Engineer, Apprentice",
+        "worksFor": { "@type": "Organization", "name": "Autodesk" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Kanpur", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" },
+        "alumniOf": "Pranveer Singh Institute of Technology",
+        "sameAs": [
+            "https://github.com/AnshulSharma831",
+            "https://www.linkedin.com/in/anshul-sharma-831ans/",
+            "https://leetcode.com/u/Anshul_Sharma831/",
+            "https://www.hackerrank.com/profile/IOT1A_2212148"
+        ]
+    }
+    </script>
 </head>
 <body>
-    <div id="header">
-        <div class="container">
-            <nav>
-                <img src="images/logo.png" class="logo">
-                <ul id="sidemenu">
-                    <li><a href="#header">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#portfolio">Portfolio</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <i class="fa-solid fa-xmark" onclick="closemenu()"></i>
-                </ul>
-                <i class="fa-solid fa-bars" onclick="openmenu()"></i>
-            </nav>
-            <div class="header-text">
-                <p>Web Developer</p>
-                <h1>Hi, I am <span id="animated-text"></h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ============ Header / nav ============ -->
+    <header class="site-header" id="site-header">
+        <nav class="nav container" aria-label="Primary">
+            <a href="#home" class="brand" aria-label="Anshul Sharma, back to top"><span class="brand-a">A</span>nshul<span class="brand-dot">.</span></a>
+
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="nav-resume-mobile"><a href="images/Anshul_Sharma_Resume.pdf" download="Anshul_Sharma_Resume.pdf">Download resume</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+                    <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+                </button>
+                <a class="btn btn-primary btn-sm nav-cta" href="images/Anshul_Sharma_Resume.pdf" download="Anshul_Sharma_Resume.pdf">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+                </a>
+                <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
             </div>
-        </div>
-    </div>
-    <br>
-    <!---------------about--------------->
-    <div id="about">
-        <div class="container">
-            <div class="row">
-                <div class="about-col-1">
-                    <img src="images/user.jpg">
-                </div>
-                <div class="about-col-2">
-                    <h1 class="sub-title">About me.</h1><br>
-                    <p id="aout">Aspiring Software Engineer with a strong foundation in full stack and mobile app development. Proficient in ReactJS, NodeJS, Flutter, and SQL, I enjoy building real-world solutions, from smart glasses to flood alert systems. Constantly learning and evolving, I’m passionate about creating innovative, user-focused digital experiences. Currently seeking opportunities to make a meaningful impact in the tech space.
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <!-- ============ Hero ============ -->
+        <section id="home" class="hero">
+            <div class="hero-bg" aria-hidden="true">
+                <span class="orb orb-1"></span>
+                <span class="orb orb-2"></span>
+                <span class="grid-overlay"></span>
+            </div>
+
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <a href="#experience" class="status-pill status-pill-link reveal" aria-label="Currently a Software Engineer Apprentice at Autodesk. See experience.">
+                        <span class="pulse" aria-hidden="true"></span>Software Engineer Apprentice at Autodesk <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                    <h1 class="hero-title reveal" style="--d:.08s">Hi, I am <span class="grad-text">Anshul Sharma</span></h1>
+
+                    <p class="hero-role reveal" style="--d:.16s">
+                        I am a <span class="typed" id="typed">software engineer apprentice</span><span class="caret" aria-hidden="true"></span>
                     </p>
 
-                    <div class="tab-titles">
-                        <p class="tab-links active-link" onclick="opentab('skills')"><big><b>Skills</b></big></p>
-                        <p class="tab-links" onclick="opentab('experience')"><big><b>Experience</b></big></p>
-                        <p class="tab-links" onclick="opentab('education')"><big><b>Education</b></big></p>
+                    <p class="hero-pitch reveal" style="--d:.24s">
+                        I am a Software Engineer Apprentice at Autodesk, working alongside experienced engineers since July 2026. I also build full-stack apps and AI products—from computer-vision image search to chat-with-your-PDF assistants powered by embeddings and Gemini.
+                    </p>
+
+                    <div class="hero-cta reveal" style="--d:.32s">
+                        <a href="#projects" class="btn btn-primary">View projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="images/Anshul_Sharma_Resume.pdf" download="Anshul_Sharma_Resume.pdf" class="btn btn-ghost"><i class="fa-solid fa-download" aria-hidden="true"></i> Download resume</a>
+                        <a href="#contact" class="btn btn-ghost">Contact me</a>
                     </div>
-                    <div class="tab-contents active-tab" id="skills">
-                        <ul>
-                            <li><span>Web Developer</span><a href="https://github.com/AnshulSharma831"><i class="fa-solid fa-link"></i></a><br>Passionate web developer skilled in creating dynamic and responsive websites. With expertise in front-end and back-end technologies like ReactJS, NodeJS, HTML, CSS, JavaScript, and Flutter, I craft user-centric solutions. Currently expanding skills in app development and exploring innovative projects, thriving on turning ideas into functional, aesthetic web experiences. </li>
-                            <li><span>App Developer</span><a href="https://drive.google.com/drive/folders/1vfYfT28yN4lgRZkE--v4eEM5y0G2MRhs?usp=drive_link"><i class="fa-solid fa-link"></i></a><br>Enthusiastic app developer with a knack for crafting smooth, user-friendly mobile applications. Skilled in Flutter, Dart, and Firebase, combining sleek design with robust functionality. Always eager to explore new technologies and turn creative concepts into impactful digital experiences.</li>
-                            <li><span>DSA</span><a href="https://www.hackerrank.com/profile/IOT1A_2212148"><i class="fa-solid fa-link"></i></a><br>Driven problem-solver with a strong foundation in Data Structures and Algorithms, recognized as a 5-star achiever in Problem Solving on HackerRank. Skilled in optimizing code for efficiency and scalability, with a focus on tackling complex challenges and building high-performance solutions.</li>
+
+                    <ul class="hero-socials reveal" style="--d:.4s" aria-label="Social links">
+                        <li><a href="https://github.com/AnshulSharma831" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+                        <li><a href="https://www.linkedin.com/in/anshul-sharma-831ans/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+                        <li><a href="https://leetcode.com/u/Anshul_Sharma831/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode"><i class="fa-solid fa-code" aria-hidden="true"></i></a></li>
+                        <li><a href="https://www.hackerrank.com/profile/IOT1A_2212148" target="_blank" rel="noopener noreferrer" aria-label="HackerRank"><i class="fa-brands fa-hackerrank" aria-hidden="true"></i></a></li>
+                        <li><a href="mailto:anshulsharma8318@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual reveal" style="--d:.2s">
+                    <div class="portrait">
+                        <div class="portrait-inner">
+                            <img src="images/hero-portrait.jpg" width="751" height="900" alt="Portrait of Anshul Sharma smiling, wearing a red kurta" fetchpriority="high" decoding="async">
+                        </div>
+                        <span class="float-chip chip-a" aria-hidden="true"><i class="fa-solid fa-briefcase"></i> At Autodesk</span>
+                        <span class="float-chip chip-b" aria-hidden="true"><i class="fa-brands fa-react"></i> React + Node.js</span>
+                        <span class="float-chip chip-c" aria-hidden="true"><i class="fa-solid fa-star"></i> 5★ HackerRank</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#about" class="scroll-hint" aria-label="Scroll to the about section"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+        </section>
+
+        <!-- ============ Stats ============ -->
+        <section class="stats" aria-label="Highlights">
+            <div class="container">
+                <ul class="stats-grid">
+                    <li class="stat reveal">
+                        <strong class="stat-num"><span data-count="150" data-suffix="+">150+</span></strong>
+                        <span class="stat-label">Products indexed in VisionMatch</span>
+                    </li>
+                    <li class="stat reveal" style="--d:.08s">
+                        <strong class="stat-num"><span data-count="30" data-suffix="+">30+</span></strong>
+                        <span class="stat-label">Product categories matched</span>
+                    </li>
+                    <li class="stat reveal" style="--d:.16s">
+                        <strong class="stat-num"><span data-count="768" data-suffix="">768</span></strong>
+                        <span class="stat-label">Embedding dimensions in VectorMind</span>
+                    </li>
+                    <li class="stat reveal" style="--d:.24s">
+                        <strong class="stat-num"><span data-count="5" data-suffix="★">5★</span></strong>
+                        <span class="stat-label">HackerRank problem solving</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ About ============ -->
+        <section id="about" class="section">
+            <div class="container about-grid">
+                <figure class="about-photo reveal">
+                    <div class="about-photo-frame">
+                        <img src="images/about-photo.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Anshul playing a keyboard on stage at a college event">
+                    </div>
+                    <figcaption><i class="fa-solid fa-music" aria-hidden="true"></i> Beyond code: music. On stage at PSIT Waves 2K23.</figcaption>
+                </figure>
+
+                <div class="about-copy">
+                    <div class="section-head reveal">
+                        <span class="eyebrow"><b>01</b> About me</span>
+                        <h2>Turning ideas into products people can use</h2>
+                    </div>
+
+                    <p class="reveal">
+                        I am a Software Engineer Apprentice at <a class="inline-link" href="#experience">Autodesk</a>, where I collaborate with experienced engineers, contribute to software development projects, and keep learning modern software engineering practices.
+                    </p>
+                    <p class="reveal">
+                        My background is computer science (IoT specialization) at PSIT, Kanpur, class of 2026. I like taking an idea all the way to a working product, and lately I've focused on AI-powered full-stack apps. VisionMatch finds similar products from a single photo using classical computer-vision features. VectorMind lets you chat with your PDFs using embeddings, Pinecone, and Google Gemini.
+                    </p>
+                    <p class="reveal">
+                        Earlier I built web and mobile projects, interned across web and app development, and kept my problem-solving sharp on LeetCode and HackerRank.
+                    </p>
+
+                    <ul class="about-points">
+                        <li class="reveal"><i class="fa-solid fa-brain" aria-hidden="true"></i><div><strong>AI-powered full-stack</strong><span>Embeddings, vector search, and LLMs wired into real apps.</span></div></li>
+                        <li class="reveal" style="--d:.08s"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i><div><strong>Strong problem solver</strong><span>5★ in problem solving on HackerRank, with solid DSA fundamentals.</span></div></li>
+                        <li class="reveal" style="--d:.16s"><i class="fa-solid fa-rocket" aria-hidden="true"></i><div><strong>Real-world experience</strong><span>An Autodesk apprenticeship, three internships, and five projects built.</span></div></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Skills ============ -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-head center reveal">
+                    <span class="eyebrow"><b>02</b> Skills</span>
+                    <h2>The tools I build with</h2>
+                    <p class="section-sub">From the browser to the vector database.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="card glow-card skill-card reveal">
+                        <div class="card-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
+                        <h3>AI and machine learning</h3>
+                        <ul class="chips">
+                            <li>Machine learning</li><li>Generative AI</li><li>LangChain</li><li>Google Gemini</li><li>Embeddings</li><li>Semantic search</li><li>Computer vision</li>
+                        </ul>
+                    </article>
+
+                    <article class="card glow-card skill-card reveal" style="--d:.06s">
+                        <div class="card-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+                        <h3>Languages</h3>
+                        <ul class="chips">
+                            <li><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</li><li><i class="fa-brands fa-python" aria-hidden="true"></i> Python</li><li>Dart</li><li>SQL</li>
+                        </ul>
+                    </article>
+
+                    <article class="card glow-card skill-card reveal" style="--d:.12s">
+                        <div class="card-icon"><i class="fa-solid fa-window-maximize" aria-hidden="true"></i></div>
+                        <h3>Frontend</h3>
+                        <ul class="chips">
+                            <li><i class="fa-brands fa-react" aria-hidden="true"></i> React.js</li><li><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML</li><li><i class="fa-brands fa-css3-alt" aria-hidden="true"></i> CSS</li><li>Responsive design</li>
+                        </ul>
+                    </article>
+
+                    <article class="card glow-card skill-card reveal">
+                        <div class="card-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+                        <h3>Backend and APIs</h3>
+                        <ul class="chips">
+                            <li><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node.js</li><li>Express</li><li>REST APIs</li><li>Firebase</li>
+                        </ul>
+                    </article>
+
+                    <article class="card glow-card skill-card reveal" style="--d:.06s">
+                        <div class="card-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+                        <h3>Data and storage</h3>
+                        <ul class="chips">
+                            <li>SQL</li><li>MongoDB</li><li>Pinecone</li><li>Cloudinary</li>
+                        </ul>
+                    </article>
+
+                    <article class="card glow-card skill-card reveal" style="--d:.12s">
+                        <div class="card-icon"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></div>
+                        <h3>Tools and mobile</h3>
+                        <ul class="chips">
+                            <li><i class="fa-brands fa-git-alt" aria-hidden="true"></i> Git</li><li><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</li><li>Flutter</li><li>WordPress</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="core-cs reveal">
+                    <span class="core-cs-label">Core CS foundations</span>
+                    <ul class="chips chips-lg">
+                        <li>Operating systems</li><li>DBMS</li><li>Data structures and algorithms</li><li>OOP concepts</li><li>Machine learning</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Projects ============ -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-head center reveal">
+                    <span class="eyebrow"><b>03</b> Projects</span>
+                    <h2>Things I've built</h2>
+                    <p class="section-sub">Two featured AI projects, plus a few earlier builds.</p>
+                </div>
+
+                <!-- Featured: VisionMatch -->
+                <article class="project-featured reveal">
+                    <div class="project-visual" aria-hidden="true">
+                        <div class="mock-window">
+                            <div class="mock-bar"><span></span><span></span><span></span><em>visionmatch · preview</em></div>
+                            <div class="mock-body vm">
+                                <div class="vm-drop">
+                                    <i class="fa-regular fa-image"></i>
+                                    <b>Drop a product image</b>
+                                    <small>or browse files</small>
+                                </div>
+                                <div class="vm-results">
+                                    <div class="vm-item"><div class="vm-thumb t1"></div><div class="vm-info"><b>Best match</b><div class="bar"><i style="--w:92%"></i></div></div></div>
+                                    <div class="vm-item"><div class="vm-thumb t2"></div><div class="vm-info"><b>Similar</b><div class="bar"><i style="--w:76%"></i></div></div></div>
+                                    <div class="vm-item"><div class="vm-thumb t3"></div><div class="vm-info"><b>Similar</b><div class="bar"><i style="--w:61%"></i></div></div></div>
+                                </div>
+                                <div class="vm-tags"><span>Color</span><span>Edges</span><span>Texture</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-body">
+                        <div class="project-meta"><span class="tag">Oct–Dec 2025</span><span class="tag tag-accent">Computer vision</span></div>
+                        <h3>VisionMatch</h3>
+                        <p class="project-sub">Upload a product photo and find visually similar items.</p>
+                        <ul class="checklist">
+                            <li>Ranks matches with confidence scores across 30+ categories and 150+ products.</li>
+                            <li>Extracts color, edge, and texture features, then compares them with cosine similarity and Euclidean distance.</li>
+                            <li>Drag-and-drop upload with Cloudinary storage, real-time results, and an analytics dashboard for category mix, price ranges, and AI performance.</li>
+                        </ul>
+                        <ul class="chips">
+                            <li><i class="fa-brands fa-react" aria-hidden="true"></i> React.js</li><li><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node.js</li><li>Express</li><li>MongoDB</li><li>Cloudinary</li>
+                        </ul>
+                        <div class="project-links">
+                            <!-- Swap this href for the VisionMatch repo URL; add a second link for a live demo if you have one -->
+                            <a class="btn btn-primary" href="https://github.com/AnshulSharma831" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Featured: VectorMind -->
+                <article class="project-featured flip reveal">
+                    <div class="project-visual" aria-hidden="true">
+                        <div class="mock-window">
+                            <div class="mock-bar"><span></span><span></span><span></span><em>vectormind · preview</em></div>
+                            <div class="mock-body vmind">
+                                <div class="vmind-file"><i class="fa-regular fa-file-pdf"></i> your-document.pdf <span>Indexed</span></div>
+                                <div class="bubble user">What are the key findings?</div>
+                                <div class="bubble ai">
+                                    <span class="line l1"></span><span class="line l2"></span><span class="line l3"></span>
+                                    <div class="conf"><i class="fa-solid fa-circle-check"></i> Confidence score</div>
+                                </div>
+                                <div class="vmind-input"><span>Ask anything about your document…</span><i class="fa-solid fa-paper-plane"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-body">
+                        <div class="project-meta"><span class="tag">Aug–Oct 2025</span><span class="tag tag-accent">Generative AI</span></div>
+                        <h3>VectorMind</h3>
+                        <p class="project-sub">An AI document Q&amp;A system: upload a PDF and chat with it.</p>
+                        <ul class="checklist">
+                            <li>Chunks PDFs, creates 768-dimension embeddings with Google's text-embedding-004, and stores them in Pinecone with auto-overwrite.</li>
+                            <li>Answers questions through top-10 semantic search, with confidence scoring on each response.</li>
+                            <li>Polished chat UI with drag-and-drop upload progress, file validation, conversation history, and typing indicators.</li>
+                        </ul>
+                        <ul class="chips">
+                            <li><i class="fa-brands fa-react" aria-hidden="true"></i> React.js</li><li><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node.js</li><li>LangChain</li><li>Google Gemini</li><li>Pinecone</li>
+                        </ul>
+                        <div class="project-links">
+                            <!-- Swap this href for the VectorMind repo URL; add a second link for a live demo if you have one -->
+                            <a class="btn btn-primary" href="https://github.com/AnshulSharma831" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- More projects -->
+                <h3 class="subhead reveal">More projects</h3>
+                <div class="more-grid">
+                    <article class="card glow-card more-card reveal">
+                        <div class="card-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
+                        <h4>ChatGPT clone</h4>
+                        <p>A responsive React chat interface wired to the OpenAI API for real-time AI replies. Uses Context API for state and localStorage to keep chat history between visits.</p>
+                        <ul class="chips chips-sm"><li>React.js</li><li>OpenAI API</li><li>Context API</li></ul>
+                        <a class="text-link" href="https://anshulgpt.netlify.app/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </article>
+
+                    <article class="card glow-card more-card reveal" style="--d:.08s">
+                        <div class="card-icon"><i class="fa-solid fa-cloud-sun" aria-hidden="true"></i></div>
+                        <h4>Weather app</h4>
+                        <p>Real-time weather for any location through a Weather API, showing temperature, humidity, wind speed, and conditions in a clean, responsive interface.</p>
+                        <ul class="chips chips-sm"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Weather API</li></ul>
+                        <a class="text-link" href="https://anshulsharma831.github.io/weather_app/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </article>
+
+                    <article class="card glow-card more-card reveal" style="--d:.16s">
+                        <div class="card-icon"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></div>
+                        <h4>Text to speech converter</h4>
+                        <p>Turns written text into natural-sounding speech with the Web Speech API, with a dropdown to pick different voices and accents for accessibility.</p>
+                        <ul class="chips chips-sm"><li>JavaScript</li><li>Web Speech API</li></ul>
+                        <a class="text-link" href="https://anshulsharma831.github.io/Text_to_Speech_Converter/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Experience ============ -->
+        <section id="experience" class="section section-alt">
+            <div class="container narrow">
+                <div class="section-head center reveal">
+                    <span class="eyebrow"><b>04</b> Experience</span>
+                    <h2>Where I've worked</h2>
+                    <p class="section-sub">My current role and earlier internships in web and app development.</p>
+                </div>
+
+                <ol class="timeline">
+                    <li class="timeline-item timeline-item-current reveal">
+                        <span class="timeline-dot" aria-hidden="true"></span>
+                        <div class="card timeline-card current-card">
+                            <span class="current-badge"><span class="pulse" aria-hidden="true"></span>Current role</span>
+                            <div class="timeline-top">
+                                <h3>Software Engineer, Apprentice</h3>
+                                <span class="tag tag-accent">Jul 2026–Present</span>
+                            </div>
+                            <a class="org org-lg" href="https://www.autodesk.com/" target="_blank" rel="noopener noreferrer">Autodesk <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <p>Collaborating with experienced engineers, contributing to software development projects, and continuously learning modern software engineering practices.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item reveal">
+                        <span class="timeline-dot" aria-hidden="true"></span>
+                        <div class="card timeline-card">
+                            <div class="timeline-top">
+                                <h3>WordPress developer intern</h3>
+                                <span class="tag">Oct–Dec 2024</span>
+                            </div>
+                            <a class="org" href="https://commerciax.com/" target="_blank" rel="noopener noreferrer">Commerciax Infotech Private Limited <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <p>Created responsive, user-friendly WordPress templates and made sure sites performed well across devices, with a focus on design quality and a smooth user experience.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item reveal">
+                        <span class="timeline-dot" aria-hidden="true"></span>
+                        <div class="card timeline-card">
+                            <div class="timeline-top">
+                                <h3>App development intern</h3>
+                                <span class="tag">Sep–Oct 2024</span>
+                            </div>
+                            <a class="org" href="https://www.linkedin.com/company/brainwave-matrix-solutions/posts/?feedView=all" target="_blank" rel="noopener noreferrer">Brainwave Matrix Solutions <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <p>Built mobile apps with Flutter and Firebase, handled front-end and back-end integration, and tuned app performance for a smooth experience.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item reveal">
+                        <span class="timeline-dot" aria-hidden="true"></span>
+                        <div class="card timeline-card">
+                            <div class="timeline-top">
+                                <h3>Web developer intern</h3>
+                                <span class="tag">Jun–Jul 2024</span>
+                            </div>
+                            <a class="org" href="https://cognifyz.com/" target="_blank" rel="noopener noreferrer">Cognifyz Technologies <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <p>Built dynamic, responsive websites, improved user interfaces, and optimized web performance with modern web technologies.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ Education & certifications ============ -->
+        <section id="education" class="section">
+            <div class="container">
+                <div class="section-head center reveal">
+                    <span class="eyebrow"><b>05</b> Education</span>
+                    <h2>Education and certifications</h2>
+                </div>
+
+                <div class="edu-grid">
+                    <div>
+                        <h3 class="subhead subhead-sm reveal"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education</h3>
+                        <ol class="timeline timeline-compact">
+                            <li class="timeline-item reveal">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <div class="card timeline-card">
+                                    <div class="timeline-top">
+                                        <h4>B.Tech, Computer Science and Engineering (IoT)</h4>
+                                        <span class="tag">2022–2026</span>
+                                    </div>
+                                    <a class="org" href="https://www.psit.ac.in/" target="_blank" rel="noopener noreferrer">Pranveer Singh Institute of Technology, Kanpur <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                    <p class="score">76.82%</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item reveal">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <div class="card timeline-card">
+                                    <div class="timeline-top">
+                                        <h4>Class 12</h4>
+                                        <span class="tag">2021–2022</span>
+                                    </div>
+                                    <a class="org" href="https://www.chintelsschool.com/Home" target="_blank" rel="noopener noreferrer">The Chintels School, Kanpur <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                    <p class="score">95%</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item reveal">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <div class="card timeline-card">
+                                    <div class="timeline-top">
+                                        <h4>Class 10</h4>
+                                        <span class="tag">2019–2020</span>
+                                    </div>
+                                    <a class="org" href="https://www.chintelsschool.com/Home" target="_blank" rel="noopener noreferrer">The Chintels School, Kanpur <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                    <p class="score">92%</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div>
+                        <h3 class="subhead subhead-sm reveal"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</h3>
+                        <ul class="cert-list">
+                            <li class="card glow-card cert reveal">
+                                <i class="fa-brands fa-google" aria-hidden="true"></i>
+                                <div><strong>Introduction to Generative AI</strong><span>Google Cloud · May 2025</span></div>
+                            </li>
+                            <li class="card glow-card cert reveal" style="--d:.06s">
+                                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                                <div><strong>The Complete Full-Stack Web Development Bootcamp</strong><span>Udemy · Feb 2025</span></div>
+                            </li>
+                            <li class="card glow-card cert reveal" style="--d:.12s">
+                                <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                                <div><strong>Mastering Data Structures &amp; Algorithms</strong><span>Udemy · Apr 2025</span></div>
+                            </li>
+                            <li class="card glow-card cert reveal" style="--d:.18s">
+                                <i class="fa-brands fa-js" aria-hidden="true"></i>
+                                <div><strong>Programming Fundamentals Using JavaScript</strong><span>Infosys Springboard · Jan 2024</span></div>
+                            </li>
                         </ul>
                     </div>
-                    <div class="tab-contents" id="experience">
-                        <ul>
-                            <li><span>2024 -> Oct-Current</span><br>I am currently an intern at <b><a href="https://commerciax.com/">Commerciax Infotech Private Limited</a></b>, where I work as a <b><u>WordPress Developer</u></b>. My role involves creating responsive, user-friendly templates for websites, ensuring seamless performance across various devices. Through this experience, I’ve developed a keen eye for web design and functionality, focusing on optimizing the user experience and delivering professional-quality websites.</li>
-                            <li><span>2024 -> Sept-Oct</span><br>Interned at <b><a href="https://www.linkedin.com/company/brainwave-matrix-solutions/posts/?feedView=all">Brainwave Matrix Solutions</a></b>, where I focused on <b><u>App Development</u></b> using Flutter and Firebase. Contributed to building user-friendly mobile applications, ensured seamless front-end and back-end integration, and optimized app performance for a smooth user experience.</li>
-                            <li><span>2024 -> June-July</span><br>Interned at <b><a href="https://cognifyz.com/">Cognifyz Technologies</a></b> as a <b><u>Web Developer</u></b>, where I contributed to creating dynamic, responsive websites. Focused on improving user interfaces, optimizing web performance, and utilizing modern web technologies to deliver efficient and high-quality web solutions.</li>
-                        </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Profiles ============ -->
+        <section class="section section-alt profiles" aria-labelledby="profiles-title">
+            <div class="container">
+                <div class="section-head center reveal">
+                    <span class="eyebrow"><b>06</b> Find me online</span>
+                    <h2 id="profiles-title">Code, problems, and updates</h2>
+                </div>
+                <div class="profile-grid">
+                    <a class="card glow-card profile reveal" href="https://github.com/AnshulSharma831" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i><strong>GitHub</strong><span>Source code and projects</span>
+                    </a>
+                    <a class="card glow-card profile reveal" style="--d:.06s" href="https://www.linkedin.com/in/anshul-sharma-831ans/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><strong>LinkedIn</strong><span>Experience and network</span>
+                    </a>
+                    <a class="card glow-card profile reveal" style="--d:.12s" href="https://leetcode.com/u/Anshul_Sharma831/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-code" aria-hidden="true"></i><strong>LeetCode</strong><span>Algorithm practice</span>
+                    </a>
+                    <a class="card glow-card profile reveal" style="--d:.18s" href="https://www.hackerrank.com/profile/IOT1A_2212148" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-hackerrank" aria-hidden="true"></i><strong>HackerRank</strong><span>5★ problem solving</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Contact ============ -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-head center reveal">
+                    <span class="eyebrow"><b>07</b> Contact</span>
+                    <h2>Let's build something together</h2>
+                    <p class="section-sub">Have a project, an idea, or just want to talk software and AI? Send a message and I'll get back to you.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <a class="card glow-card contact-row reveal" href="mailto:anshulsharma8318@gmail.com">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <div><span>Email</span><strong>anshulsharma8318@gmail.com</strong></div>
+                        </a>
+                        <a class="card glow-card contact-row reveal" style="--d:.06s" href="tel:+918318575101">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <div><span>Phone</span><strong>+91-8318575101</strong></div>
+                        </a>
+                        <div class="card contact-row reveal" style="--d:.12s">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <div><span>Location</span><strong>Kanpur, Uttar Pradesh, India</strong></div>
+                        </div>
+                        <a class="btn btn-primary reveal" style="--d:.18s" href="images/Anshul_Sharma_Resume.pdf" download="Anshul_Sharma_Resume.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i> Download resume</a>
                     </div>
-                    <div class="tab-contents" id="education">
-                        <ul>
-                            <li><span>2022 - Current</span><br><a href="https://www.psit.ac.in/">Pranveer Singh Institute of Technology</a><br>Currently pursuing a B.Tech in Computer Science (2022 - present), focusing on gaining a strong foundation in software development, problem-solving, and modern technologies.<br>CGPA :- 7.9/10</li>
-                            <li><span>2022</span><br><a href="https://www.chintelsschool.com/Home">The Chintels School</a><br>Completed 12th Intermediate in 2022 with a score of 95%.</li>
-                            <li><span>2020</span><br><a href="https://www.chintelsschool.com/Home">The Chintels School</a><br>Completed 10th class in 2020 with a score of 92%.</li>
-                        </ul>
+
+                    <div class="card contact-form-card reveal" style="--d:.1s">
+                        <form id="contact-form" name="submit-to-google-sheet" novalidate>
+                            <div class="field">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="Name" placeholder="Your name" autocomplete="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="Email" placeholder="you@example.com" autocomplete="email" required>
+                            </div>
+                            <div class="field">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="Message" rows="6" placeholder="Tell me about the role or project" required></textarea>
+                            </div>
+                            <!-- Honeypot: hidden from people, bots tend to fill it. Never sent to the sheet. -->
+                            <div class="hp" aria-hidden="true">
+                                <label for="website">Leave this field empty</label>
+                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block" id="form-submit"><span class="btn-label">Send message</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                        </form>
                     </div>
                 </div>
             </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year">2026</span> Anshul Sharma. Built with HTML, CSS, and JavaScript.</p>
+            <ul class="footer-socials" aria-label="Social links">
+                <li><a href="https://github.com/AnshulSharma831" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/anshul-sharma-831ans/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+                <li><a href="mailto:anshulsharma8318@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+            </ul>
         </div>
-    </div>
-<!---------------services-------------->    
+    </footer>
 
-<div id="services">
-    <div class="container">
-        <h1 class="sub-title">My Services</h1>
-        <div class="services-list">
-                <div>
-                    <i class="fa-solid fa-crop-simple"></i>
-                    <h2>Web Developer</h2>
-                    <p>I offer expert web development services, specializing in building dynamic, responsive websites using HTML, CSS, JavaScript, ReactJS, and NodeJS. From creating intuitive front-end designs to developing robust back-end systems, I deliver high-quality, scalable web solutions that meet your business needs.</p>
-                    <a href="https://github.com/AnshulSharma831"><big><b>Learn more</b></big></a>
-                </div>
-                <div>
-                    <i class="fa-brands fa-app-store-ios"></i>
-                    <h2>App Developer</h2>
-                    <p>I provide app development services, specializing in creating seamless, user-friendly mobile applications using Flutter and Firebase. From intuitive front-end designs to efficient back-end integration, I deliver high-performance apps tailored to your requirements, ensuring a smooth and engaging user experience.</p>
-                    <a href="https://drive.google.com/drive/folders/1vfYfT28yN4lgRZkE--v4eEM5y0G2MRhs?usp=drive_link"><big><b>Learn more</b></big></a>
-                </div>
-                <div>
-                    <i class="fa-solid fa-code"></i>
-                    <h2>DSA</h2>
-                    <p>I offer Data Structures and Algorithms (DSA) services, specializing in solving complex problems with optimized, efficient solutions. With a strong focus on algorithmic design and problem-solving, I can help improve code performance, scalability, and efficiency for your projects.</p>
-                    <a href="https://www.hackerrank.com/profile/IOT1A_2212148"><big><b>Hackerrank</b></big></a>
-                    <a href="https://leetcode.com/u/Anshul_Sharma831/"><big><b>Leetcode</b></big></a>
-                </div>
-        </div>
-    </div>
-</div>
+    <button class="to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 
-<!---------------portfolio--------------->
-<div id="portfolio">
-    <div class="container">
-        <h1 class="sub-title">My Work</h1>
-        <div class="work-list">
-            <div class="work">
-                <img src="images/work-1.png">
-                <div class="layer">
-                    <h3>ChatGPT Clone</h3>
-                    <p>Developed the front end of the ChatGPT clone using React.js to create a responsive and interactive chat interface. I integrated the OpenAI API to generate AI-driven responses for real-time conversations, enhancing the user experience. Additionally, I utilized Context API for efficient state management and implemented localStorage to retain chat history, ensuring seamless continuity in conversations.</p>
-                    <a href="https://anshulgpt.netlify.app/"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/work-2.png">
-                <div class="layer">
-                    <h3>Weather App</h3>
-                    <p>I built a weather application using HTML, CSS, and JavaScript, featuring a responsive and user-friendly interface. I integrated a Weather API to fetch and display real-time weather updates for any location. The application dynamically displays essential information such as temperature, humidity, wind speed, and climate conditions, providing users with accurate and up-to-date weather data.</p>
-                    <a href="https://anshulsharma831.github.io/weather_app/"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/work-3.png">
-                <div class="layer">
-                    <h3>Text To Speech Covertor</h3>
-                    <p>I built a text-to-speech converter using JavaScript and the Web Speech API, allowing users to convert written text into speech with a natural voice output. I implemented a dropdown menu that enables users to select from different voice options and accents, enhancing customization and accessibility.</p>
-                    <a href="https://anshulsharma831.github.io/Text_to_Speech_Converter/"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-            </div>
-        </div>
-        <a href="https://www.linkedin.com/in/anshul-sharma-831ans/" class="btn">See more</a>
-    </div>
-</div>
-
-<!-----------------------contact----------------->
-<div id="contact">
-    <div class="container">
-        <div class="row">
-            <div class="contact-left">
-                <h1 class="sub-title">Contact Me</h1>
-                <p><i class="fa-regular fa-paper-plane"></i> anshulsharma8318@gmail.com</p>
-                <p><i class="fa-solid fa-square-phone"></i> 8318575101</p>
-                <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/anshul-sharma-831ans"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://www.instagram.com/thepiano_master/"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://x.com/Anshul_Sharma0"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook"></i></a>
-                </div>
-                <a href="" download class="btn btn2">Download CV</a>
-            </div>
-            <div class="contact-right">
-                <form name="submit-to-google-sheet">
-                    <input type="text" name="Name" placeholder="Your Name" required>
-                    <input type="email" name="Email" placeholder="Your Email" required>
-                    <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                    <button type="submit" class="btn btn2">Submit</button>
-                </form>
-                <span id="msg">
-                </span>
-            </div>
-        </div>
-    </div>
-    <div class="copyright">
-        <p>Copyright @ Anshul.<i class="fa-solid fa-heart"></i></p>
-    </div>
-</div>
-
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
